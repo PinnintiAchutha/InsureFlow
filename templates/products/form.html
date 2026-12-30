@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} – InsureFlow{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-transparent fw-semibold">{{ title }}</div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+                {% for field in form %}
+                <div class="col-md-6">
+                    <label class="form-label fw-medium">{{ field.label }}</label>
+                    {{ field }}
+                    <div class="text-danger small">{{ field.errors }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Save Product</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

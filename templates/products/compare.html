@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Compare Products – InsureFlow{% endblock %}
+{% block content %}
+<h2 class="fw-bold mb-4">Product Comparison</h2>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    {% for p in products %}<th>{{ p.name }}<br><small class="text-muted">{{ p.get_category_display }}</small></th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Base Rate</td>{% for p in products %}<td>{{ p.base_rate_percent }}%</td>{% endfor %}</tr>
+                <tr><td>Min Coverage</td>{% for p in products %}<td>${{ p.min_coverage }}</td>{% endfor %}</tr>
+                <tr><td>Max Coverage</td>{% for p in products %}<td>${{ p.max_coverage }}</td>{% endfor %}</tr>
+                <tr><td>Default Deductible</td>{% for p in products %}<td>${{ p.default_deductible }}</td>{% endfor %}</tr>
+                <tr><td>Duration (Months)</td>{% for p in products %}<td>{{ p.min_duration_months }} – {{ p.max_duration_months }}</td>{% endfor %}</tr>
+                <tr><td>Tax Rate</td>{% for p in products %}<td>{{ p.tax_rate_percent }}%</td>{% endfor %}</tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

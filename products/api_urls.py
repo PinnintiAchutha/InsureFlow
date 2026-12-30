@@ -1,4 +1,8 @@
 """API URLs for products."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from products.views import InsuranceProductViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", InsuranceProductViewSet, basename="product")
+
+urlpatterns = router.urls

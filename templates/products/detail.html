@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} – InsureFlow{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+            <span class="badge bg-primary-subtle text-primary mb-2">{{ product.get_category_display }}</span>
+            <h2 class="fw-bold mb-0">{{ product.name }}</h2>
+            <p class="text-muted">Code: {{ product.code }}</p>
+        </div>
+        <a href="{% url 'premiums:calculator' %}?product={{ product.pk }}" class="btn btn-primary">Calculate Premium</a>
+    </div>
+    <p>{{ product.description }}</p>
+    <div class="row g-3 mt-2">
+        <div class="col-md-3"><strong>Base Rate:</strong> {{ product.base_rate_percent }}%</div>
+        <div class="col-md-3"><strong>Min Coverage:</strong> ${{ product.min_coverage }}</div>
+        <div class="col-md-3"><strong>Max Coverage:</strong> ${{ product.max_coverage }}</div>
+        <div class="col-md-3"><strong>Default Deductible:</strong> ${{ product.default_deductible }}</div>
+        <div class="col-md-3"><strong>Duration:</strong> {{ product.min_duration_months }}–{{ product.max_duration_months }} mos</div>
+        <div class="col-md-3"><strong>Age Range:</strong> {{ product.min_age }}–{{ product.max_age }} yrs</div>
+        <div class="col-md-3"><strong>Tax Rate:</strong> {{ product.tax_rate_percent }}%</div>
+        <div class="col-md-3"><strong>Commission:</strong> {{ product.commission_rate_percent }}%</div>
+    </div>
+</div>
+{% endblock %}
