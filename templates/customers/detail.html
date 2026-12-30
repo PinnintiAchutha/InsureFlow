@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ customer.full_name }} – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">{{ customer.full_name }}</h2>
+        <p class="text-muted mb-0">{{ customer.customer_number }} &bull; {{ customer.email }} &bull; {{ customer.phone }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'customers:edit' customer.pk %}" class="btn btn-outline-primary">Edit</a>
+        {% if user.is_admin_role or user.is_staff_role %}
+        <form method="post" action="{% url 'customers:verify' customer.pk %}" class="d-inline">
+            {% csrf_token %}
+            <input type="hidden" name="status" value="VERIFIED">
+            <button type="submit" class="btn btn-success">Verify Customer</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <h5 class="fw-semibold mb-3">Personal &amp; Address Details</h5>
+            <p><strong>Verification:</strong> {{ customer.get_verification_status_display }}</p>
+            <p><strong>Occupation:</strong> {{ customer.occupation|default:"-" }}</p>
+            <p><strong>Annual Income:</strong> ${{ customer.annual_income }}</p>
+            <p><strong>Address:</strong> {{ customer.address_line1 }} {{ customer.city }} {{ customer.state }} {{ customer.postal_code }}</p>
+            <p class="mb-0"><strong>Assigned Agent:</strong> {{ customer.assigned_agent|default:"None" }}</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <h5 class="fw-semibold mb-3">Nominee Information</h5>
+            <p><strong>Nominee Name:</strong> {{ customer.nominee_name|default:"-" }}</p>
+            <p><strong>Relationship:</strong> {{ customer.nominee_relationship|default:"-" }}</p>
+            <p><strong>Nominee Phone:</strong> {{ customer.nominee_phone|default:"-" }}</p>
+            <p class="mb-0"><strong>Nominee Email:</strong> {{ customer.nominee_email|default:"-" }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
