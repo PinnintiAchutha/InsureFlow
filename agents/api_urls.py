@@ -1,4 +1,8 @@
 """API URLs for agents."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from agents.views import AgentViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", AgentViewSet, basename="agent")
+
+urlpatterns = router.urls

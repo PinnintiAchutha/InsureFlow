@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Agent {{ agent.agent_code }} – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">{{ agent.user.get_full_name|default:agent.user.username }}</h2>
+        <p class="text-muted mb-0">Agent Code: {{ agent.agent_code }} &bull; License: {{ agent.license_number }}</p>
+    </div>
+    {% if user.is_admin_role or user.is_staff_role %}
+    <a href="{% url 'agents:edit' agent.pk %}" class="btn btn-primary">Edit Agent</a>
+    {% endif %}
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Assigned Customers</div><div class="fs-4 fw-bold">{{ perf.assigned_customers }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Total Policies</div><div class="fs-4 fw-bold">{{ perf.total_policies }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Active Policies</div><div class="fs-4 fw-bold text-success">{{ perf.active_policies }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Total Commission</div><div class="fs-4 fw-bold text-primary">${{ perf.total_commission }}</div></div></div>
+</div>
+<div class="card border-0 shadow-sm p-4">
+    <h5 class="fw-semibold mb-3">Profile Information</h5>
+    <p><strong>Agency:</strong> {{ agent.agency_name|default:"Independent" }}</p>
+    <p><strong>Territory:</strong> {{ agent.territory|default:"-" }}</p>
+    <p><strong>Commission Rate:</strong> {{ agent.commission_rate }}%</p>
+    <p class="mb-0"><strong>Notes:</strong> {{ agent.notes|default:"-" }}</p>
+</div>
+{% endblock %}
