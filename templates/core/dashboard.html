@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">{{ role_display }} Dashboard</h2>
+        <p class="text-muted mb-0">Real-time overview of your InsureFlow operations</p>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm kpi-card p-3">
+            <div class="text-muted small">Account Role</div>
+            <div class="fs-4 fw-bold text-primary">{{ role_display }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm kpi-card p-3">
+            <div class="text-muted small">Active Policies</div>
+            <div class="fs-4 fw-bold">{{ active_policies_count|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm kpi-card p-3">
+            <div class="text-muted small">Open Claims</div>
+            <div class="fs-4 fw-bold">{{ open_claims_count|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm kpi-card p-3">
+            <div class="text-muted small">Unread Notifications</div>
+            <div class="fs-4 fw-bold">{{ unread_notification_count|default:0 }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
