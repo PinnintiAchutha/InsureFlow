@@ -1,4 +1,9 @@
 """API URLs for audit."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from audit.views import AuditLogViewSet, UserActivityViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("logs", AuditLogViewSet, basename="audit-log")
+router.register("activities", UserActivityViewSet, basename="user-activity")
+
+urlpatterns = router.urls
