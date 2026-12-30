@@ -1,4 +1,8 @@
 """API URLs for notifications."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from notifications.views import NotificationViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", NotificationViewSet, basename="notification")
+
+urlpatterns = router.urls
