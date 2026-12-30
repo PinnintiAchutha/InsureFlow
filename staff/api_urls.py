@@ -1,4 +1,8 @@
 """API URLs for staff."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from staff.views import StaffViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", StaffViewSet, basename="staff")
+
+urlpatterns = router.urls
