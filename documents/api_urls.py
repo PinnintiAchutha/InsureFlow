@@ -1,4 +1,8 @@
 """API URLs for documents."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from documents.views import DocumentViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", DocumentViewSet, basename="document")
+
+urlpatterns = router.urls
