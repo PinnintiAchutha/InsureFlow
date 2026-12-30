@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Premium Calculator – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Local Premium Calculation Engine</h2>
+        <p class="text-muted mb-0">Configurable internal estimator with itemized tax, discounts, and installment breakdown</p>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-semibold mb-3">Parameters</h5>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label fw-medium">{{ field.label }}</label>
+                    {{ field }}
+                    <div class="text-danger small">{{ field.errors }}</div>
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100">Calculate Estimate</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        {% if result %}
+        <div class="card border-0 shadow-sm p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Itemized Estimate: {{ result.product.name }}</h5>
+                <span class="badge bg-primary fs-5">${{ result.total_premium }}</span>
+            </div>
+            <table class="table table-sm">
+                <tr><td>Base Premium</td><td class="text-end">${{ result.base_premium }}</td></tr>
+                <tr><td>Age Risk Adjustment (Factor {{ result.risk_factor }}x)</td><td class="text-end">${{ result.age_adjustment }}</td></tr>
+                <tr><td>Discount ({{ result.discount_percent }}%)</td><td class="text-end text-success">-${{ result.discount_amount }}</td></tr>
+                <tr><td>Tax ({{ result.product.tax_rate_percent }}%)</td><td class="text-end">${{ result.tax_amount }}</td></tr>
+                <tr class="fw-bold table-active"><td>Total Estimated Premium</td><td class="text-end">${{ result.total_premium }}</td></tr>
+                <tr><td>Installment Plan ({{ result.installment_count }} &times; {{ result.get_installment_frequency_display }})</td><td class="text-end fw-semibold">${{ result.installment_amount }} / installment</td></tr>
+            </table>
+            <div class="alert alert-warning small mb-0"><i class="bi bi-info-circle me-1"></i>{{ result.disclaimer_text }}</div>
+        </div>
+        {% endif %}
+        <div class="card border-0 shadow-sm p-4">
+            <h6 class="fw-semibold mb-3">Recent Local Calculations</h6>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Product</th><th>Coverage</th><th>Term</th><th>Total</th></tr></thead>
+                    <tbody>
+                        {% for r in recent %}
+                        <tr><td>{{ r.product.code }}</td><td>${{ r.coverage_amount }}</td><td>{{ r.duration_months }}m</td><td class="fw-semibold">${{ r.total_premium }}</td></tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-muted">No calculations yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
