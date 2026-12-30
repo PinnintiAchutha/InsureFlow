@@ -1,4 +1,8 @@
 """API URLs for customers."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from customers.views import CustomerViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", CustomerViewSet, basename="customer")
+
+urlpatterns = router.urls
