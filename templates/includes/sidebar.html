@@ -1,0 +1,73 @@
+<aside class="border-end bg-body-tertiary sidebar-wrapper" id="sidebar-wrapper">
+    <div class="sidebar-heading border-bottom py-3 px-3 d-flex align-items-center gap-2">
+        <i class="bi bi-shield-check text-primary fs-4"></i>
+        <div>
+            <span class="fw-bold fs-5">InsureFlow</span>
+            <span class="badge bg-primary-subtle text-primary ms-1 small">Enterprise</span>
+        </div>
+    </div>
+    <div class="list-group list-group-flush py-2">
+        <a href="{% url 'core:dashboard' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+        </a>
+        {% if user.is_admin_role or user.is_staff_role or user.is_agent_role %}
+        <div class="px-3 pt-3 pb-1 text-uppercase text-muted fw-semibold" style="font-size: 0.7rem;">Operations</div>
+        <a href="{% url 'customers:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-people me-2"></i> Customers
+        </a>
+        <a href="{% url 'policies:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-file-earmark-text me-2"></i> Policies
+        </a>
+        <a href="{% url 'products:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-box-seam me-2"></i> Products
+        </a>
+        <a href="{% url 'premiums:calculator' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-calculator me-2"></i> Premium Calculator
+        </a>
+        <a href="{% url 'claims:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-clipboard2-pulse me-2"></i> Claims
+        </a>
+        <a href="{% url 'underwriting:dashboard' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-shield-exclamation me-2"></i> Underwriting
+        </a>
+        {% else %}
+        <div class="px-3 pt-3 pb-1 text-uppercase text-muted fw-semibold" style="font-size: 0.7rem;">My Insurance</div>
+        <a href="{% url 'policies:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-file-earmark-text me-2"></i> My Policies
+        </a>
+        <a href="{% url 'premiums:calculator' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-calculator me-2"></i> Quote Calculator
+        </a>
+        <a href="{% url 'claims:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-clipboard2-pulse me-2"></i> My Claims
+        </a>
+        {% endif %}
+
+        <div class="px-3 pt-3 pb-1 text-uppercase text-muted fw-semibold" style="font-size: 0.7rem;">Finance &amp; Lifecycle</div>
+        <a href="{% url 'payments:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-credit-card me-2"></i> Payments Ledger
+        </a>
+        <a href="{% url 'renewals:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-arrow-repeat me-2"></i> Renewals
+        </a>
+        <a href="{% url 'documents:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-folder2-open me-2"></i> Documents
+        </a>
+
+        {% if user.is_admin_role or user.is_staff_role %}
+        <div class="px-3 pt-3 pb-1 text-uppercase text-muted fw-semibold" style="font-size: 0.7rem;">Insights &amp; Admin</div>
+        <a href="{% url 'agents:list' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-person-badge me-2"></i> Agents
+        </a>
+        <a href="{% url 'analytics:dashboard' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-graph-up-arrow me-2"></i> Analytics
+        </a>
+        <a href="{% url 'reports:index' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-file-bar-graph me-2"></i> Reports
+        </a>
+        <a href="{% url 'administration:dashboard' %}" class="list-group-item list-group-item-action border-0 py-2 px-3">
+            <i class="bi bi-gear-wide-connected me-2"></i> Administration
+        </a>
+        {% endif %}
+    </div>
+</aside>
