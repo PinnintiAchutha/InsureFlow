@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Administration – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">System Administration</h2>
+        <p class="text-muted mb-0">Platform monitoring, user overview, audit activity, and local database backups</p>
+    </div>
+    {% if user.is_admin_role %}
+    <form method="post" action="{% url 'administration:backup' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary"><i class="bi bi-database-down me-1"></i>Create Local Backup</button>
+    </form>
+    {% endif %}
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Total Users</div><div class="fs-4 fw-bold">{{ stats.users_total }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Total Policies</div><div class="fs-4 fw-bold">{{ stats.policies_total }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Audit Events</div><div class="fs-4 fw-bold">{{ stats.audit_logs_total }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Database Engine</div><div class="fs-5 fw-bold text-uppercase">{{ stats.database_engine }}</div></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-3">
+            <h6 class="fw-semibold mb-3">Recent Users</h6>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Username</th><th>Role</th><th>Verified</th></tr></thead>
+                <tbody>
+                    {% for u in recent_users %}
+                    <tr><td>{{ u.username }}</td><td>{{ u.get_role_display }}</td><td>{{ u.is_verified }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-3">
+            <h6 class="fw-semibold mb-3">Recent Audit Events</h6>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Action</th><th>Model</th><th>Actor</th></tr></thead>
+                <tbody>
+                    {% for a in recent_audits %}
+                    <tr><td>{{ a.action }}</td><td>{{ a.model_name }}</td><td>{{ a.actor.username|default:"System" }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
