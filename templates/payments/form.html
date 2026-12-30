@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Record Payment – InsureFlow{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm col-lg-6">
+    <div class="card-header bg-transparent fw-semibold">Record Local Ledger Payment</div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Record Payment</button>
+            <a href="{% url 'payments:list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
