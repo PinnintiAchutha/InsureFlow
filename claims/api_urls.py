@@ -1,4 +1,8 @@
 """API URLs for claims."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from claims.views import ClaimViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", ClaimViewSet, basename="claim")
+
+urlpatterns = router.urls
