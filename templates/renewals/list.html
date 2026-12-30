@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Policy Renewals – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Policy Renewal Management</h2>
+    {% if user.is_admin_role or user.is_staff_role %}
+    <form method="post" action="{% url 'renewals:scan' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Scan Upcoming Renewals (30d)</button>
+    </form>
+    {% endif %}
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 table-enterprise">
+            <thead><tr><th>Policy #</th><th>Customer</th><th>Prev End Date</th><th>New End Date</th><th>Renewal Premium</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                {% for r in renewals %}
+                <tr>
+                    <td class="fw-semibold">{{ r.policy.policy_number }}</td>
+                    <td>{{ r.policy.customer.full_name }}</td>
+                    <td>{{ r.previous_end_date }}</td>
+                    <td>{{ r.new_end_date }}</td>
+                    <td>${{ r.renewal_premium }}</td>
+                    <td><span class="badge bg-info-subtle text-info">{{ r.get_status_display }}</span></td>
+                    <td class="text-end">
+                        {% if r.status != "RENEWED" and user.is_admin_role or r.status != "RENEWED" and user.is_staff_role %}
+                        <form method="post" action="{% url 'renewals:process' r.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-success">Renew</button></form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center text-muted py-4">No renewal records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
