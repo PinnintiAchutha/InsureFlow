@@ -1,4 +1,8 @@
 """API URLs for underwriting."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from underwriting.views import UnderwritingRecordViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", UnderwritingRecordViewSet, basename="underwriting")
+
+urlpatterns = router.urls
