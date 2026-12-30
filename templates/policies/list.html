@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Policies – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Insurance Policies</h2>
+    {% if user.is_admin_role or user.is_staff_role or user.is_agent_role %}
+    <a href="{% url 'policies:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Policy</a>
+    {% endif %}
+</div>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-md-5"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search policy #, customer, product..."></div>
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+            <option value="">All Statuses</option>
+            {% for val, label in statuses %}
+            <option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2"><button type="submit" class="btn btn-outline-primary w-100">Filter</button></div>
+</form>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 table-enterprise">
+            <thead><tr><th>Policy #</th><th>Customer</th><th>Product</th><th>Coverage</th><th>Total Premium</th><th>Dates</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                {% for p in page_obj %}
+                <tr>
+                    <td class="fw-semibold">{{ p.policy_number }}</td>
+                    <td>{{ p.customer.full_name }}</td>
+                    <td>{{ p.product.name }}</td>
+                    <td>${{ p.coverage_amount }}</td>
+                    <td>${{ p.total_premium }}</td>
+                    <td class="small">{{ p.start_date }} to {{ p.end_date }}</td>
+                    <td><span class="badge bg-primary-subtle text-primary">{{ p.get_status_display }}</span></td>
+                    <td class="text-end"><a href="{% url 'policies:detail' p.pk %}" class="btn btn-sm btn-outline-primary">View</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center text-muted py-4">No policies found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-transparent">{% include "includes/pagination.html" %}</div>
+</div>
+{% endblock %}
