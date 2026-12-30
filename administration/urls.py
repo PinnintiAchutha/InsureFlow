@@ -1,5 +1,4 @@
-"""Web URLs for administration."""
+from django.http import HttpResponse
 from django.urls import path
-
 app_name = "administration"
-urlpatterns = []
+urlpatterns = [path("", lambda r: HttpResponse("administration"), name="dashboard")]
