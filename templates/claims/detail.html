@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ claim.claim_number }} – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">{{ claim.claim_number }}</h2>
+        <p class="text-muted mb-0">Policy: {{ claim.policy.policy_number }} &bull; Customer: {{ claim.customer.full_name }}</p>
+    </div>
+    {% if user.is_admin_role or user.is_staff_role %}
+    <div class="d-flex gap-2">
+        <form method="post" action="{% url 'claims:transition' claim.pk %}">{% csrf_token %}<input type="hidden" name="status" value="INVESTIGATING"><button class="btn btn-outline-warning">Investigate</button></form>
+        <form method="post" action="{% url 'claims:transition' claim.pk %}">{% csrf_token %}<input type="hidden" name="status" value="APPROVED"><button class="btn btn-success">Approve</button></form>
+        <form method="post" action="{% url 'claims:transition' claim.pk %}">{% csrf_token %}<input type="hidden" name="status" value="SETTLED"><button class="btn btn-primary">Settle</button></form>
+        <form method="post" action="{% url 'claims:transition' claim.pk %}">{% csrf_token %}<input type="hidden" name="status" value="REJECTED"><button class="btn btn-outline-danger">Reject</button></form>
+    </div>
+    {% endif %}
+</div>
+<div class="card border-0 shadow-sm p-4 mb-4">
+    <p><strong>Status:</strong> {{ claim.get_status_display }}</p>
+    <p><strong>Claimed Amount:</strong> ${{ claim.claimed_amount }} &bull; <strong>Approved:</strong> ${{ claim.approved_amount }} &bull; <strong>Settled:</strong> ${{ claim.settled_amount }}</p>
+    <p><strong>Incident Date:</strong> {{ claim.incident_date }} &bull; <strong>Location:</strong> {{ claim.incident_location|default:"-" }}</p>
+    <p class="mb-0"><strong>Description:</strong> {{ claim.description }}</p>
+</div>
+<div class="card border-0 shadow-sm p-4">
+    <h5 class="fw-semibold mb-3">Claim History</h5>
+    <ul class="list-group list-group-flush">
+        {% for h in claim.history.all %}
+        <li class="list-group-item d-flex justify-content-between">
+            <span><strong>{{ h.previous_status|default:"NEW" }} &rarr; {{ h.new_status }}</strong>: {{ h.notes }}</span>
+            <small class="text-muted">{{ h.created_at|date:"Y-m-d H:i" }}</small>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
