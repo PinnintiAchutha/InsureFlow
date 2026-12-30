@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">System Audit Trail</h2>
+    <form class="d-flex gap-2" method="get">
+        <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Search model or object...">
+        <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+    </form>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 table-enterprise">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Model</th>
+                    <th>Object</th>
+                    <th>IP Address</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in page_obj %}
+                <tr>
+                    <td class="small">{{ log.created_at|date:"Y-m-d H:i:s" }}</td>
+                    <td>{{ log.actor.username|default:"System" }}</td>
+                    <td><span class="badge bg-info-subtle text-info">{{ log.action }}</span></td>
+                    <td>{{ log.model_name }}</td>
+                    <td>{{ log.object_repr }} <small class="text-muted">#{{ log.object_id }}</small></td>
+                    <td class="small">{{ log.ip_address|default:"-" }}</td>
+                    <td class="small">{{ log.notes|truncatechars:60 }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center text-muted py-4">No audit logs found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-transparent">{% include "includes/pagination.html" %}</div>
+</div>
+{% endblock %}
