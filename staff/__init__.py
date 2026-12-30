@@ -1,0 +1,1 @@
+"""Staff application for InsureFlow."""
