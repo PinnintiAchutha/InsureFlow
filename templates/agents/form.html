@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Edit Agent – InsureFlow{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm col-lg-7">
+    <div class="card-header bg-transparent fw-semibold">Edit Agent: {{ agent.agent_code }}</div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="{% url 'agents:detail' agent.pk %}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
