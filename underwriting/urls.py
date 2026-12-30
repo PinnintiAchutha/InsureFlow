@@ -1,4 +1,10 @@
-from django.http import HttpResponse
+"""Web URLs for underwriting."""
 from django.urls import path
+from underwriting import views
+
 app_name = "underwriting"
-urlpatterns = [path("", lambda r: HttpResponse("underwriting"), name="dashboard")]
+
+urlpatterns = [
+    path("", views.underwriting_dashboard_view, name="dashboard"),
+    path("<int:pk>/decide/", views.underwriting_decide_view, name="decide"),
+]
