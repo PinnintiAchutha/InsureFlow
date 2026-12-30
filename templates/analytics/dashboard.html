@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard – InsureFlow{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold mb-0">Insurance Analytics &amp; Forecasting</h2>
+    <p class="text-muted mb-0">Portfolio KPIs, category distribution, and local linear-regression ledger forecasting</p>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Total Policies</div><div class="fs-4 fw-bold">{{ kpis.total_policies }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Active Policies</div><div class="fs-4 fw-bold text-success">{{ kpis.active_policies }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Claims Approval Rate</div><div class="fs-4 fw-bold text-primary">{{ kpis.claims_approval_rate }}%</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Ledger Revenue</div><div class="fs-4 fw-bold">${{ kpis.revenue_total|floatformat:2 }}</div></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+            <h6 class="fw-semibold mb-3">Policies by Category</h6>
+            <canvas id="categoryChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4">
+            <h6 class="fw-semibold mb-3">Monthly Ledger Revenue</h6>
+            <canvas id="revenueChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+const catLabels = {{ category_labels_json|safe }};
+const catCounts = {{ category_counts_json|safe }};
+new Chart(document.getElementById("categoryChart"), {
+    type: "doughnut",
+    data: { labels: catLabels, datasets: [{ data: catCounts, backgroundColor: ["#0d6efd","#198754","#ffc107","#dc3545","#0dcaf0","#6c757d"] }] }
+});
+const mLabels = {{ month_labels_json|safe }};
+const mVals = {{ month_values_json|safe }};
+new Chart(document.getElementById("revenueChart"), {
+    type: "bar",
+    data: { labels: mLabels, datasets: [{ label: "Revenue ($)", data: mVals, backgroundColor: "#0d6efd" }] }
+});
+</script>
+{% endblock %}
