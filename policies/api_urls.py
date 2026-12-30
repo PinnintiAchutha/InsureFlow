@@ -1,4 +1,8 @@
 """API URLs for policies."""
-from django.urls import path
+from rest_framework.routers import DefaultRouter
+from policies.views import InsurancePolicyViewSet
 
-urlpatterns = []
+router = DefaultRouter()
+router.register("", InsurancePolicyViewSet, basename="policy")
+
+urlpatterns = router.urls

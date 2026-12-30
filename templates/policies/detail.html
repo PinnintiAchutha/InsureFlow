@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ policy.policy_number }} – InsureFlow{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">{{ policy.policy_number }}</h2>
+        <p class="text-muted mb-0">{{ policy.product.name }} &bull; Customer: {{ policy.customer.full_name }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        {% if user.is_admin_role or user.is_staff_role %}
+            {% if policy.status != "ACTIVE" and policy.status != "CANCELLED" %}
+            <form method="post" action="{% url 'policies:activate' policy.pk %}">{% csrf_token %}<button class="btn btn-success">Activate</button></form>
+            {% endif %}
+            {% if policy.status != "CANCELLED" %}
+            <form method="post" action="{% url 'policies:cancel' policy.pk %}">{% csrf_token %}<input type="hidden" name="reason" value="Staff cancellation"><button class="btn btn-outline-danger">Cancel</button></form>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Status</div><div class="fs-5 fw-bold text-primary">{{ policy.get_status_display }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Coverage Limit</div><div class="fs-5 fw-bold">${{ policy.coverage_amount }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Total Premium</div><div class="fs-5 fw-bold">${{ policy.total_premium }}</div></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><div class="small text-muted">Period</div><div class="small fw-semibold">{{ policy.start_date }} – {{ policy.end_date }}</div></div></div>
+</div>
+<div class="card border-0 shadow-sm p-4">
+    <h5 class="fw-semibold mb-3">Lifecycle History</h5>
+    <ul class="list-group list-group-flush">
+        {% for h in policy.history.all %}
+        <li class="list-group-item d-flex justify-content-between">
+            <span><strong>{{ h.previous_status|default:"NEW" }} &rarr; {{ h.new_status }}</strong>: {{ h.change_summary }}</span>
+            <small class="text-muted">{{ h.created_at|date:"Y-m-d H:i" }}</small>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
